@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { highSavings, lowSavings } from '@/lib/engine';
 import { config } from '@/server/config';
 import { dbRequest, getReport, reportIdSchema } from '@/server/db';
+import { sendReportEmail } from '@/server/report-email';
 import { problem, readJson, takeSlot } from '@/server/request';
 
 export const maxDuration = 25;
@@ -34,20 +35,13 @@ export async function POST(request: Request) {
     }, { prefer: 'resolution=ignore-duplicates,return=minimal' });
 
     if (!settings.email) return Response.json({ delivery: 'unavailable' });
-    const query = new URLSearchParams({ report_id: `eq.${reportId}`, email: `eq."${email}"`, intent: `eq.${intent}`, select: 'id,accepted_at' });
+    const query = new URLSearchParams({ report_id: `eq.${reportId}`, email: `eq.${email}`, intent: `eq.${intent}`, select: 'id,accepted_at' });
     const [lead] = await dbRequest<{ id: string; accepted_at: string | null }[]>(`leads?${query}`);
     if (lead.accepted_at) return Response.json({ delivery: 'accepted' });
 
-    const url = `${settings.email.appUrl}/r/${reportId}`;
     try {
-      const response = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${settings.email.key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `tokenbill/${lead.id}` },
-        signal: AbortSignal.timeout(6500),
-        body: JSON.stringify({ from: settings.email.from, to: [email], subject: 'Your Tokenbill savings report',
-          text: `Here is your Tokenbill report: ${url}\n\nThis link is public to anyone who has it. Your contact details are separate from the report.` }),
-      });
-      if (!response.ok) return Response.json({ delivery: 'failed' });
+      const delivery = await sendReportEmail(settings.email, lead.id, reportId, email);
+      if (delivery !== 'accepted') return Response.json({ delivery });
       await dbRequest(`leads?id=eq.${lead.id}`, { accepted_at: new Date().toISOString() }, { method: 'PATCH', prefer: 'return=minimal' });
       return Response.json({ delivery: 'accepted' });
     } catch {

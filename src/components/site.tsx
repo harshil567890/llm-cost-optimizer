@@ -28,7 +28,7 @@ export function Methodology() {
 }
 
 const questions = [
-  ['Is my data stored?', 'Your workload fields stay in this browser until you create a share link or email a report. Anyone with the link can see models, volume and savings. Contact details are stored separately. Text you submit for AI intake goes to OpenAI for extraction. Leave customer data and secrets out of the description.'],
+  ['Is my data stored?', 'Your workload fields stay in this browser until you create a share link or email a report. Anyone with the link can see models, volume and savings. Contact details are stored separately. Text you submit for AI intake goes to the configured provider, Google Gemini or OpenAI, for extraction. Leave customer data and secrets out of the description.'],
   ['How accurate is this?', 'Tokenbill uses published USD text prices and the averages you enter. Reasoning tokens, cache hit rate, request lengths, discounts and tool fees can change the actual bill. Use typical billable token counts and check the estimate against invoice data.'],
   ['How do I find average token counts?', 'Use input and output token totals from your provider dashboard or request logs. Divide each total by the number of completed requests for the same workload and time period.'],
   ['Will the cheaper model match my results?', 'The tiers screen potential replacements using public model documentation and benchmark evidence. Test shortlisted models against your own prompts, quality criteria and latency needs before switching.'],

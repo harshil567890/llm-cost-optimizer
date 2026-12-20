@@ -24,6 +24,7 @@ All figures are USD per 1M billable text tokens. `Input / output` means on-deman
 - Gemini Neon: input $3 / output $15, cache $3 / $0.15, batch $1.50 / $7.50 — [Gemini Neon pricing](https://aistudio.google.com/docs/pricing#gemini-4-neon) — checked 2026-12-20.
 - Gemini Hydrogen: input $1.50 / output $7.50, cache $1.50 / $0.075, batch $0.75 / $3.75 — [Gemini Hydrogen pricing](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen) — checked 2026-12-20.
 - Implicit caching, 4,096-token minimum and no storage fee. This snapshot uses the write rates in effect at check time. Google documents a **January 12, 2027** write-rate increase to 1.25× for Gemini 4, so refresh the catalog before using it after that change — [Gemini caching](https://aistudio.google.com/docs/caching) — checked 2026-12-20.
+- Gemini 3.5 Flash-Lite is used for intake only. Google lists free input and output on Free Tier and paid standard rates of $0.30 input / $2.50 output (including thinking). The daily intake guard reserves at the paid rates to preserve its ceiling regardless of tier — [Gemini 3.5 Flash-Lite pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) — checked 2026-12-20.
 
 ## Mistral
 

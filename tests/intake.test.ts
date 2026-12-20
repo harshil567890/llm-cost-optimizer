@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseCompletion } from '../src/lib/intake';
+import { parseCompletion, parseGeminiCompletion } from '../src/lib/intake';
 import { intakeSchema, reportInputSchema } from '../src/lib/workload';
 import { toDraft } from '../src/lib/workload-fields';
 
@@ -19,6 +19,15 @@ describe('LLM output validation', () => {
     expect(() => parseCompletion({ choices: [{ finish_reason: 'stop', message: { content: '{' } }] })).toThrow();
     expect(() => parseCompletion({ choices: [{ finish_reason: 'length', message: { content: '{}' } }] })).toThrow();
     expect(() => parseCompletion({ choices: [{ finish_reason: 'stop', message: { refusal: 'No' } }] })).toThrow();
+  });
+
+  it('validates Gemini text parts and rejects blocked, truncated or invalid output', () => {
+    const lines = JSON.stringify({ lines: [extracted] });
+    const parts = [{ text: 'Internal thought', thought: true }, { text: lines }];
+    expect(parseGeminiCompletion({ candidates: [{ finishReason: 'STOP', content: { parts } }] }).lines).toEqual([extracted]);
+    expect(() => parseGeminiCompletion({ promptFeedback: { blockReason: 'SAFETY' } })).toThrow();
+    expect(() => parseGeminiCompletion({ candidates: [{ finishReason: 'MAX_TOKENS', content: { parts } }] })).toThrow();
+    expect(() => parseGeminiCompletion({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '{}' }] } }] })).toThrow();
   });
 
   it('rejects unknown models, extra PII fields, bad ranges and invalid inference flags', () => {

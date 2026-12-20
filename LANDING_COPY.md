@@ -14,11 +14,11 @@ Calculate my savings
 
 ## Social proof
 
-**Mocked layout placeholder.** Add an approved practitioner quote and attribution after an actual customer conversation. The live page uses a clearly labeled calculator example to show the report format.
+**Mocked social proof · Sample workload.** See how a support team could estimate **$23,051.55 in monthly savings** across two example workloads. This is the calculator’s modeled result for the built-in example.
 
 ## FAQ
 
-**Is my data stored?** Your workload draft stays in your browser until you create a share link or save a report. The shared version shows models, volumes and costs. Email and optional company details are stored separately. If you use AI intake, the description is sent to OpenAI for extraction.
+**Is my data stored?** Your workload draft stays in your browser until you create a share link or save a report. The shared version shows models, volumes and costs. Email and optional company details are stored separately. If you use AI intake, the description is sent to the configured provider, Google Gemini or OpenAI, for extraction.
 
 **How accurate is this?** We use published prices and your billable token averages. Cache hit rates, reasoning tokens, request lengths and existing discounts can change the bill. Compare the report with recent invoice data before making a change.
 

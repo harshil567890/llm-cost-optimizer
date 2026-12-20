@@ -72,6 +72,10 @@ export function ReportActions({ report, id, bookingLink }: { report: Report; id?
       setAbsolute(new URL(published.path, location.origin).href);
       if (result.delivery === 'accepted') setLeadStatus('Saved. The report email was accepted for delivery.');
       else if (result.delivery === 'unavailable') setLeadStatus('Saved. Email delivery is unavailable here. Copy the report link above.');
+      else if (result.delivery === 'test_recipient_only') setLeadStatus('Saved. The Resend test sender can only email the address registered on your Resend account. Use that address or copy the report link above.');
+      else if (result.delivery === 'brevo_auth_failed') setLeadStatus('Saved. Brevo rejected the credentials. Check that BREVO_API_KEY is an API key with account access. Copy the report link above.');
+      else if (result.delivery === 'brevo_free_plan_required') setLeadStatus('Saved. Email is paused because the app could not verify a Brevo Free plan. Copy the report link above.');
+      else if (result.delivery === 'brevo_quota') setLeadStatus('Saved. Brevo reached an email or request limit. Copy the report link above or try again later.');
       else setLeadStatus('Saved. Email delivery could not be confirmed. Copy the report link or try again.');
     } catch (error) {
       setLeadStatus(error instanceof Error ? error.message : 'Could not save your report right now.');
