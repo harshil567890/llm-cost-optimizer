@@ -2,7 +2,7 @@
 
 Tokenbill helps engineers and founders estimate their monthly LLM bill and compare savings from model changes, prompt caching, batch processing and routing. Visitors can enter multiple workloads by hand or review AI-extracted fields, then share or email their report after seeing the results.
 
-**Deployed URL** · [Pending candidate deployment and verification]
+**Deployed URL** · [Tokenbill on Vercel](https://llm-cost-optimizer-dun.vercel.app)
 
 **Demo** · [Watch the local manual estimate walkthrough](docs/demo.webm)
 
@@ -63,4 +63,4 @@ Import this repository as a Next.js project on Vercel and select Node 24. Set th
 
 ## Submission status
 
-The repository is local. The deployment, public GitHub URL, hosted CI checks, live-service smoke test and Google Form submission are pending. Complete the real conversation notes, personal retrospective and dated work log before submission. Review the exact formats and calendar requirements in [REQUIREMENTS.md](REQUIREMENTS.md).
+The [public GitHub repository](https://github.com/harshil567890/llm-cost-optimizer) deploys to Vercel Hobby from `main`. Hosted checks covered Gemini intake, Supabase report storage, an anonymous share page and preview image, and a transactional email accepted by Resend for its test recipient. Resend's test sender restricts real inbox delivery to the account email. Google Form submission, real conversation notes, the personal retrospective and remaining dated work log entries are pending. Review the exact formats and calendar requirements in [REQUIREMENTS.md](REQUIREMENTS.md).

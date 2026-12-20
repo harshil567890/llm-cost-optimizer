@@ -42,6 +42,10 @@ On 2026-12-20, lint, type-check, all 25 tests and the Next.js production build p
 
 After the Gemini schema fix on 2026-12-20, lint, type-check and all 26 tests passed. A separate live Chrome test used the configured Gemini Free Tier project to extract GPT-6.3 Astra, 43,333 monthly requests marked inferred, 2,000 input tokens and 350 output tokens. Filling the remaining assumptions and selecting **Calculate savings** opened the savings report.
 
-A local end-to-end check created and opened a synthetic report using Supabase. Its email request saved a lead in Supabase, Resend accepted it for the official `delivered@resend.dev` simulator, and the app recorded the acceptance. The check covered provider acceptance with a simulated recipient. Delivery to a real inbox and deployed verification are pending.
+A local end-to-end check created and opened a synthetic report using Supabase. Its email request saved a lead in Supabase, Resend accepted it for the official `delivered@resend.dev` simulator, and the app recorded the acceptance.
 
-Before Gemini intake was added, Lighthouse 13.9.1 in mobile mode tested `/` on two local production builds. Performance was 90, 90 and 95 before the mobile report table and focus adjustments. With those changes, the build scored 65, 70 and 70, with higher measured total blocking time. Accessibility and Best Practices scored 100 on every run. Deployed Lighthouse measurements are pending.
+On 2026-12-20, the deployed Vercel Hobby app accepted a live Gemini intake and saved a synthetic report in Supabase. The anonymous shared page returned 200 without private lead details. The Open Graph image returned a 1200×630 PNG. Resend accepted the deployed report email for its official simulator, and Supabase recorded the acceptance. Delivery to a real inbox remains unverified.
+
+Before Gemini intake was added, Lighthouse 13.9.1 in mobile mode tested `/` on two local production builds. Performance was 90, 90 and 95 before the mobile report table and focus adjustments. With those changes, the build scored 65, 70 and 70, with higher measured total blocking time. Accessibility and Best Practices scored 100 on every local run.
+
+On 2026-12-20, Lighthouse 13.9.1 audited the [deployed home page](https://llm-cost-optimizer-dun.vercel.app/) three times in mobile mode. Performance was **82, 98 and 94**. Accessibility and Best Practices were **100** on each run. The median Performance score was **94**, above the threshold of 85. The first run scored below that threshold.
